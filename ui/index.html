@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stayline — Customer Churn Predictor</title>
+  <meta name="description" content="Enter a telecom customer's plan and billing details to estimate churn probability.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Crect x='7' y='18' width='4' height='7' rx='1' fill='white'/%3E%3Crect x='14' y='12' width='4' height='13' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Stayline home">
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="currentColor"/>
+          <rect x="7" y="18" width="4" height="7" rx="1" fill="#fff"/>
+          <rect x="14" y="12" width="4" height="13" rx="1" fill="#fff"/>
+          <rect x="21" y="7" width="4" height="18" rx="1" fill="#fff"/>
+        </svg>
+        <span>Stayline</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="predictor wrap" id="predict">
+      <div class="section-head">
+        <div>
+          <h2>Customer Risk Evaluator</h2>
+          <p>Select a preset profile or adjust the fields below. Dependent add-ons update automatically based on phone and internet status.</p>
+        </div>
+        <div class="presets">
+          <button type="button" class="chip" data-preset="newcomer">New, month-to-month</button>
+          <button type="button" class="chip" data-preset="loyal">Tenured, 2-year plan</button>
+          <button type="button" class="chip quiet" id="reset-btn">Reset</button>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <form id="churn-form" class="form-card" novalidate>
+          <fieldset>
+            <legend>Demographics</legend>
+            <div class="grid" id="group-profile"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Account & Billing</legend>
+            <div class="grid" id="group-account"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Subscribed Services</legend>
+            <div class="grid" id="group-services"></div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="predict-btn">Check prediction</button>
+            <!-- <span class="hint">POST <code>127.0.0.1:8000/predict</code></span> -->
+          </div>
+        </form>
+
+        <aside class="result" id="result" aria-live="polite" data-state="idle">
+          <div class="result-header">
+            <span class="result-kicker">Model Output</span>
+            <span class="status-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="meter-wrap">
+            <div class="meter" id="meter" role="img" aria-label="Churn probability meter, empty"></div>
+            <div class="meter-scale mono">
+              <span>0%</span>
+              <span>50% threshold</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <div class="result-body">
+            <div class="idle-view">
+              <p class="result-title">Awaiting input</p>
+              <p class="muted">Configure the account fields on the left and click <strong>Run prediction</strong> to score this customer.</p>
+            </div>
+
+            <div class="done-view">
+              <div class="score-row">
+                <p class="percent mono"><span id="percent">0</span><small>%</small></p>
+                <span class="band" id="band">Low risk</span>
+              </div>
+              <p class="result-title" id="verdict">Likely to stay</p>
+              <p class="raw mono" id="raw"></p>
+
+              <div class="tips-section">
+                <h3>Retention notes</h3>
+                <ul class="tips" id="tips"></ul>
+              </div>
+            </div>
+
+            <div class="error-view">
+              <p class="result-title">Connection failed</p>
+              <p class="muted" id="error-text"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <p>Rayhan Chowdhury · Customer Churn Prediction Project</p>
+      <!-- <a href="https://github.com/Rayhan043" target="_blank" rel="noopener">github.com/Rayhan043</a> -->
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
